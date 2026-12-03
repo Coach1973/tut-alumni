@@ -1304,6 +1304,22 @@ fetch(API+'/api/tut/team/sponsor',{cache:'no-store'}).then(function(r){return r.
     var pic=p.photo&&/^https?:\/\//.test(p.photo)?'<img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'" loading="lazy">':'<span class="bd-ph" aria-hidden="true">'+esc(Array.from(p.name)[0])+'</span>';
     return '<li class="bd-card"><div class="bd-photo">'+pic+'</div><div class="bd-info"><h4>'+esc(p.name)+'</h4><div class="bd-title">'+(p.company?'<b>'+esc(p.company)+'</b>':'')+esc(p.role||'')+'</div></div></li>'}).join('');
 }).catch(function(){$('#spmEmpty').hidden=false});
+/* 榮譽會員／贊助廠商：校友會後台（教練、佩佩老師專屬連結）新增的名單，接在原有範例前面 */
+function safeUrl(u){return /^https?:\/\//i.test(u||'')?u:''}
+fetch(API+'/api/tut/team/honor',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  if(!Array.isArray(d)||!d.length)return;var ul=document.querySelector('.honor');if(!ul)return;
+  ul.insertAdjacentHTML('afterbegin',d.filter(function(p){return p&&p.name}).map(function(p){
+    var pic=safeUrl(p.photo)?'<img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'" loading="lazy">':'';
+    var u=safeUrl(p.link);
+    return '<li><a '+(u?'href="'+esc(u)+'" target="_blank" rel="noopener"':'')+'><div class="ph">'+pic+'</div><div class="t"><b>'+esc(p.name)+(p.role?' '+esc(p.role):'')+'</b><span>'+esc(p.company||'')+'</span></div></a></li>'}).join(''));
+}).catch(function(){});
+fetch(API+'/api/tut/team/vendor',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  if(!Array.isArray(d)||!d.length)return;
+  var html=d.filter(function(p){return p&&p.name}).map(function(p){
+    var pic=safeUrl(p.photo)?'<img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'的贊助商品" loading="lazy">':'';
+    return '<li><div class="ph">'+pic+'</div><div class="t"><b>'+esc(p.company||p.name)+'</b><span>'+esc(p.name)+'・'+esc(p.gift||'')+'</span></div></li>'}).join('');
+  document.querySelectorAll('.vend').forEach(function(ul){ul.insertAdjacentHTML('afterbegin',html)});
+}).catch(function(){});
 var bioOv=$('#bioOv'),bioBtn=null;
 function closeBio(){bioOv.classList.remove('open');bioBtn&&bioBtn.focus()}
 $('#bdGrid').addEventListener('click',function(e){var b=e.target.closest('button.bd-btn[data-i]');if(!b)return;var p=BOARD[+b.dataset.i];if(!p)return;bioBtn=b;
