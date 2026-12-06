@@ -269,6 +269,12 @@ fieldset.fld{border:0;padding:0;margin:0 0 18px}
 .pillar p{font-size:20px;color:#d6c8e4;margin:0}
 .pane{background:var(--paper);color:var(--ink);border-radius:28px;padding:56px;margin-bottom:40px}
 .pane h3{font-size:36px;color:var(--plum-700)}
+.edm-grid{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:32px;align-items:start}
+.edm-fig{margin:0}.edm-fig img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.edm-fig figcaption{display:flex;flex-direction:column;gap:12px;margin-top:16px;font-size:21px;align-items:flex-start}
+.edm-url{font-size:20px;color:var(--plum-700);word-break:break-all;overflow-wrap:anywhere}
+#edm h3,.edm-fig figcaption b,#edm .btn,.edm-links a{white-space:nowrap}
+.edm-links{margin:28px 0 0;font-size:21px}.edm-links a{color:var(--plum-700);font-weight:700}
 .pane .sub{color:var(--muted);font-size:21px;margin:6px 0 30px}
 .ext{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;list-style:none;padding:0;margin:0}
 .ext a{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;text-decoration:none;transition:border-color .2s,transform .2s}
@@ -538,6 +544,7 @@ input,select,textarea{max-width:100%;min-width:0}
   .pillars,.ext{grid-template-columns:1fr}
   .bz-grid{grid-template-columns:1fr 1fr}
   .pane{padding:32px 22px}
+  .edm-grid{grid-template-columns:1fr}.edm-v{max-width:440px}
   .biz-marq{margin:0 -22px 24px}
   .mship .plans{grid-template-columns:1fr}
   .try{grid-template-columns:1fr}
@@ -792,6 +799,30 @@ input,select,textarea{max-width:100%;min-width:0}
       <p class="sub" id="boardSub">名單上有您的名字？點「這是我，補簡介」，上傳照片、寫簡介就上架。</p>
       <ul class="bd-grid" id="bdGrid"></ul>
       <div class="bd-foot"><span>資料即時讀取自校友會理監事名冊；正式理監事以投票結果為準。</span><a class="btn btn-plum" href="#join">加入校友會，一起把量能帶回來</a></div>
+    </div>
+
+    <div class="pane" id="edm">
+      <h3>參選團隊 EDM</h3>
+      <p class="sub">第十屆理監事參選團隊的直式與橫式 EDM，歡迎下載、轉傳給同學。</p>
+      <div class="edm-grid">
+        <figure class="edm-fig edm-v">
+          <img src="https://event.bymyway.com/curated/tutteam10/edm/edm-vertical-v5.jpg" alt="直式 EDM：承前啟後・匯聚南應力，第十屆理監事參選團隊 18 位候選人" width="1080" height="1920" loading="lazy" decoding="async">
+          <figcaption>
+            <b>直式 EDM（1080×1920）</b>
+            <a class="edm-url" href="https://event.bymyway.com/curated/tutteam10/edm/edm-vertical-v5.jpg" target="_blank" rel="noopener">https://event.bymyway.com/curated/tutteam10/edm/edm-vertical-v5.jpg</a>
+            <a class="btn btn-plum" href="https://event.bymyway.com/curated/tutteam10/edm/edm-vertical-v5.jpg" download="tutteam10-edm-vertical.jpg">下載直式 EDM</a>
+          </figcaption>
+        </figure>
+        <figure class="edm-fig edm-h">
+          <img src="https://event.bymyway.com/curated/tutteam10/edm/edm-horizontal-v5.jpg" alt="橫式 EDM：承前啟後・匯聚南應力，第十屆理監事參選團隊 18 位候選人" width="1920" height="1080" loading="lazy" decoding="async">
+          <figcaption>
+            <b>橫式 EDM（1920×1080）</b>
+            <a class="edm-url" href="https://event.bymyway.com/curated/tutteam10/edm/edm-horizontal-v5.jpg" target="_blank" rel="noopener">https://event.bymyway.com/curated/tutteam10/edm/edm-horizontal-v5.jpg</a>
+            <a class="btn btn-plum" href="https://event.bymyway.com/curated/tutteam10/edm/edm-horizontal-v5.jpg" download="tutteam10-edm-horizontal.jpg">下載橫式 EDM</a>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="edm-links">完整網頁：<a href="https://event.bymyway.com/curated/tutteam10/" target="_blank" rel="noopener">參選團隊完整介紹 ↗</a>　<a href="https://event.bymyway.com/curated/tut10-edm/" target="_blank" rel="noopener">網頁版 EDM ↗</a></p>
     </div>
   </div>
 </section>
